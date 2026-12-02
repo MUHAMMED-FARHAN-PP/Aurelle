@@ -559,8 +559,19 @@
   });
 
   document.querySelectorAll('.admin-nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    btn.addEventListener('click', () => {
+      switchTab(btn.dataset.tab);
+      const sb = document.getElementById('adminSidebar');
+      if (sb) sb.classList.remove('mobile-open');
+    });
   });
+
+  const adminMobileToggle = document.getElementById('adminMobileToggle');
+  if (adminMobileToggle) {
+    adminMobileToggle.addEventListener('click', () => {
+      document.getElementById('adminSidebar').classList.toggle('mobile-open');
+    });
+  }
 
   document.querySelectorAll('[data-goto]').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.goto));

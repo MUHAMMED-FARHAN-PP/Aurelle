@@ -603,6 +603,22 @@
     });
   }
 
+  // Mobile Drawer Toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.textContent = mobileDrawer.classList.contains('open') ? '✕' : '☰';
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileMenuBtn.textContent = '☰';
+      });
+    });
+  }
+
   // Init
   applySettings();
   saveWishlist();
