@@ -409,9 +409,21 @@ const AureliaStore = {
     const cleanNum = (settings.whatsappNumber || '').replace(/[^0-9]/g, '');
     let text = settings.whatsappGreeting || `Hello ${settings.brandName}! I would like to enquire about:`;
     if (product) {
+      const photos = Array.isArray(product.images) && product.images.length ? product.images : [product.image];
+      const primaryImg = photos[0] || '';
       text += `\n• Item: ${product.name} (${product.sku})`;
       text += `\n• Price: ${this.formatPrice(product.price)}`;
       if (size) text += `\n• Preferred Size: ${size}`;
+      if (primaryImg && !primaryImg.startsWith('data:')) {
+        try {
+          const absImgUrl = new URL(primaryImg, window.location.href).href;
+          text += `\n• Product Image: ${absImgUrl}`;
+        } catch (e) {
+          text += `\n• Product Image: ${primaryImg}`;
+        }
+      } else if (typeof window !== 'undefined' && window.location) {
+        text += `\n• Store Link: ${window.location.origin}${window.location.pathname}`;
+      }
     }
     if (customMessage) {
       text += `\n• Note: ${customMessage}`;
