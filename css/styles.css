@@ -1585,6 +1585,34 @@ th {
 }
 
 @media (max-width: 900px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  #collection {
+    order: 1;
+    padding-top: 20px;
+  }
+  .signature-edits-section {
+    order: 2;
+    padding-top: 12px;
+  }
+  .hero {
+    order: 3;
+    padding: 16px 0 28px;
+  }
+  .editorial-strip {
+    order: 4;
+  }
+  #lookbook {
+    order: 5;
+  }
+  #reviews {
+    order: 6;
+  }
+  #enquire {
+    order: 7;
+  }
   .hero-grid, .enquiry-grid, .detail-layout, .footer-grid, .admin-shell, .reviews-layout, .overview-grid-2 {
     grid-template-columns: 1fr;
   }
@@ -1593,9 +1621,6 @@ th {
   }
   .mobile-menu-btn {
     display: inline-flex;
-  }
-  .hero {
-    padding: 20px 0 28px;
   }
   .hero-grid {
     padding: 26px 20px;
