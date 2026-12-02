@@ -225,8 +225,8 @@
       return `
         <div class="trending-card" data-open="${p.id}">
           <img src="${photos[0]}" alt="${p.name}" />
-          <div class="trending-card-info">
-            <span class="trending-card-tag">${p.badge || p.category}</span>
+          <span class="trending-card-tag">${p.badge || p.category}</span>
+          <div class="trending-card-overlay">
             <div class="trending-card-title">${p.name}</div>
             <div class="trending-card-price">${AureliaStore.formatPrice(p.price)}</div>
           </div>
