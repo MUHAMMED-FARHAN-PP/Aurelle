@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Aurelia Atelier</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Admin Login View -->
+  <div class="login-wrapper" id="loginView">
+    <div class="login-card">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span class="brand-sub">Boutique Management</span>
+        <h1 class="brand-name" style="font-size: 2.1rem; margin-top: 4px;">Aurelia Atelier</h1>
+        <p style="font-size: 0.86rem; color: var(--ink-secondary); margin-top: 6px;">Sign in to manage items, stock levels, WhatsApp & Instagram enquiries.</p>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginUser">Admin Username</label>
+          <input type="text" id="loginUser" class="form-input" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" class="form-input" value="admin123" required />
+        </div>
+        <div id="loginError" style="color: #991B1B; font-size: 0.82rem; margin-bottom: 12px; display: none;">Invalid username or password.</div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Enter Admin Studio</button>
+      </form>
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); text-align: center; font-size: 0.8rem; color: var(--ink-muted);">
+        Default Demo Login: <code>admin</code> / <code>admin123</code><br/>
+        <a href="index.html" style="color: var(--gold-dark); font-weight: 600; display: inline-block; margin-top: 8px;">← Back to Users Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div class="admin-shell" id="dashboardView" style="display: none;">
+    <aside class="admin-sidebar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img id="adminSidebarLogo" src="" alt="Logo" style="width:40px; height:40px; border-radius:50%; object-fit:cover; display:none; border:1px solid var(--gold-accent);" />
+        <div>
+          <div class="brand-name" id="adminBrandTitle" style="font-size: 1.45rem; color: #fff;">Aurelia Atelier</div>
+          <div style="font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-accent);">Admin Studio</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-tab="overview">Overview</button>
+        <button class="admin-nav-btn" data-tab="products">Items & Add Product</button>
+        <button class="admin-nav-btn" data-tab="stock">Stock Details <span id="lowStockBadge" class="badge badge-low" style="display:none;">0</span></button>
+        <button class="admin-nav-btn" data-tab="enquiries">Enquiries Hub <span id="newEnqBadge" class="badge badge-in">0</span></button>
+        <button class="admin-nav-btn" data-tab="reviews">Customer Reviews</button>
+        <button class="admin-nav-btn" data-tab="settings">Store & Social Settings</button>
+      </nav>
+
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;">
+        <a href="index.html" class="btn btn-outline btn-sm" style="background: transparent; color: #FAF7F2; border-color: rgba(255,255,255,0.35);">View Users Page ↗</a>
+        <button id="logoutBtn" class="btn btn-sm" style="background: rgba(255,255,255,0.12); color: #fff;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Overview Tab -->
+      <section class="admin-tab" id="tab-overview">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">Atelier Overview</h1>
+            <p class="section-subtitle">Live snapshot of your ladies' wear inventory and customer enquiries.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="quickAddBtn">+ Add New Item</button>
+        </div>
+
+        <div class="stats-grid" id="overviewStats"></div>
+
+        <div class="overview-grid-2">
+          <div class="panel-card" style="margin-bottom: 0;">
+            <h2 style="font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 16px;">Channel Enquiries &amp; Stock Health</h2>
+            <div id="overviewAnalyticsBars"></div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <h2 style="font-family: var(--font-serif); font-size: 1.45rem;">Brand &amp; Channel Connections</h2>
+              <button class="btn btn-outline btn-sm" data-goto="settings">Configure</button>
+            </div>
+            <div id="overviewConnections"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" id="lowStockAlertCard" style="display:none; border-left: 4px solid #D97706;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem;">Attention: Low / Out-of-Stock Pieces</h3>
+            <button class="btn btn-gold btn-sm" data-goto="stock">Restock Now</button>
+          </div>
+          <div id="lowStockAlertList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+
+        <div class="panel-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h2 style="font-family: var(--font-serif); font-size: 1.5rem;">Recent Customer, WhatsApp &amp; Instagram Enquiries</h2>
+            <button class="btn btn-outline btn-sm" data-goto="enquiries">View All Enquiries</button>
+          </div>
+          <div class="table-wrap" id="recentEnquiriesTable"></div>
+        </div>
+      </section>
+
+      <!-- Products & Add Item Tab -->
+      <section class="admin-tab" id="tab-products" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">Items & Catalog Management</h1>
+            <p class="section-subtitle">Add new ladies' wear pieces, upload photos, or update prices and details.</p>
+          </div>
+          <button class="btn btn-primary" id="openAddModalBtn">+ Add New Item</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap" id="productsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Stock Details Tab -->
+      <section class="admin-tab" id="tab-stock" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">Stock Details & Inventory</h1>
+            <p class="section-subtitle">Monitor low-stock and out-of-stock silhouettes and restock in one click.</p>
+          </div>
+          <div class="category-pills" id="stockFilterPills">
+            <button class="pill active" data-sfilter="all">All Items</button>
+            <button class="pill" data-sfilter="in">In Stock</button>
+            <button class="pill" data-sfilter="low">Low Stock (≤5)</button>
+            <button class="pill" data-sfilter="out">Out of Stock</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap" id="stockTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Enquiries Hub Tab -->
+      <section class="admin-tab" id="tab-enquiries" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">WhatsApp, Instagram & Customer Enquiries</h1>
+            <p class="section-subtitle">Track storefront enquiries, log manual WhatsApp/IG DMs, and update lead statuses.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="logManualEnquiryBtn">+ Log WhatsApp / IG Enquiry</button>
+        </div>
+
+        <div class="toolbar" style="margin-bottom: 18px;">
+          <div class="category-pills" id="enqChannelPills">
+            <button class="pill active" data-ch="All">All Channels</button>
+            <button class="pill" data-ch="WhatsApp">WhatsApp</button>
+            <button class="pill" data-ch="Instagram">Instagram</button>
+            <button class="pill" data-ch="Website">Website Form</button>
+          </div>
+          <select id="enqStatusFilter" class="input-control">
+            <option value="All">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Replied">Replied</option>
+            <option value="Converted">Converted</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <div class="panel-card">
+          <div class="table-wrap" id="enquiriesTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews Tab -->
+      <section class="admin-tab" id="tab-reviews" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">Customer Reviews &amp; Patrons</h1>
+            <p class="section-subtitle">View published customer reviews and registered storefront patrons.</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 12px;">Published Reviews</h2>
+          <div class="table-wrap" id="adminReviewsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="admin-tab" id="tab-settings" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 class="section-title" style="font-size: 2rem;">Logo, Channel Connect &amp; Store Settings</h1>
+            <p class="section-subtitle">Upload your boutique logo and connect WhatsApp Business &amp; Instagram directly.</p>
+          </div>
+        </div>
+
+        <form id="settingsForm">
+          <!-- Brand & Logo Adding Card -->
+          <div class="panel-card" style="max-width: 820px;">
+            <h2 style="font-family: var(--font-serif); font-size: 1.45rem; margin-bottom: 14px;">1. Boutique Identity &amp; Logo Adding</h2>
+            <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px; flex-wrap: wrap;">
+              <div class="logo-preview-box" id="logoPreviewBox">AA</div>
+              <div style="flex: 1; min-width: 240px;">
+                <label for="setLogoFile" style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; color: var(--ink-secondary); display:block; margin-bottom:6px;">Upload Brand Logo (PNG / JPG / SVG)</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="file" id="setLogoFile" accept="image/*" class="form-input" style="padding:7px 10px;" />
+                  <button type="button" class="btn btn-outline btn-sm" id="removeLogoBtn">Remove Logo</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setLogoUrl">Or Paste Logo Image URL</label>
+                <input type="text" id="setLogoUrl" class="form-input" placeholder="https://... or uploaded image" />
+              </div>
+              <div class="form-group">
+                <label for="setBrand">Brand Name</label>
+                <input type="text" id="setBrand" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="setTagline">Tagline</label>
+                <input type="text" id="setTagline" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="setCurrency">Currency Symbol</label>
+                <input type="text" id="setCurrency" class="form-input" maxlength="4" required />
+              </div>
+              <div class="form-group">
+                <label for="setEmail">Concierge Email</label>
+                <input type="email" id="setEmail" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="setAddress">Boutique Address</label>
+                <input type="text" id="setAddress" class="form-input" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp & Instagram Connecting Cards -->
+          <div class="overview-grid-2" style="max-width: 820px;">
+            <div class="panel-card" style="margin-bottom:0; border-top: 3px solid var(--whatsapp);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="font-family: var(--font-serif); font-size: 1.4rem;">2. WhatsApp Connect</h2>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="setWaConnected" checked /> Connected
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="setWhatsapp">WhatsApp Number (with country code)</label>
+                <input type="text" id="setWhatsapp" class="form-input" placeholder="919876543210" required />
+              </div>
+              <div class="form-group">
+                <label for="setWaGreeting">Default Pre-filled Greeting</label>
+                <textarea id="setWaGreeting" rows="2" class="form-input" placeholder="Hello! I would like to enquire about:"></textarea>
+              </div>
+              <button type="button" class="btn btn-whatsapp btn-sm" id="testWhatsappBtn">Test WhatsApp Connection ↗</button>
+            </div>
+
+            <div class="panel-card" style="margin-bottom:0; border-top: 3px solid var(--instagram-solid);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="font-family: var(--font-serif); font-size: 1.4rem;">3. Instagram Connect</h2>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="setIgConnected" checked /> Connected
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="setInstagram">Instagram Handle (without @)</label>
+                <input type="text" id="setInstagram" class="form-input" placeholder="aurelia.atelier" required />
+              </div>
+              <div class="form-group">
+                <label for="setIgTemplate">Default DM Copy Template</label>
+                <textarea id="setIgTemplate" rows="2" class="form-input" placeholder="Hi! I saw this piece on your boutique:"></textarea>
+              </div>
+              <button type="button" class="btn btn-instagram btn-sm" id="testInstagramBtn">Test Instagram Profile ↗</button>
+            </div>
+          </div>
+
+          <!-- Admin Credentials Card -->
+          <div class="panel-card" style="max-width: 820px;">
+            <h2 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 12px;">4. Admin Access Credentials</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setAdminUser">Admin Username</label>
+                <input type="text" id="setAdminUser" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label for="setAdminPass">Admin Password</label>
+                <input type="text" id="setAdminPass" class="form-input" required />
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 6px;">
+              <button type="submit" class="btn btn-primary">Save All Settings</button>
+              <button type="button" class="btn btn-outline" id="resetDemoBtn">Reset Demo Data</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-backdrop" id="itemModal">
+    <div class="modal-box" style="max-width: 680px; padding: 28px;">
+      <button class="modal-close" id="closeItemModal">✕</button>
+      <h2 id="itemModalTitle" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 16px;">Add New Ladies' Wear Item</h2>
+      <form id="itemForm">
+        <input type="hidden" id="itemId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemName">Item Name *</label>
+            <input type="text" id="itemName" class="form-input" placeholder="e.g. Rose Tissue Organza Saree" required />
+          </div>
+          <div class="form-group">
+            <label for="itemSku">SKU *</label>
+            <input type="text" id="itemSku" class="form-input" placeholder="AUR-SR-010" required />
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category *</label>
+            <select id="itemCategory" class="form-input">
+              <option>Sarees & Ethnic</option>
+              <option>Dresses & Gowns</option>
+              <option>Co-ord Sets</option>
+              <option>Bridal & Festive</option>
+              <option>Kurtis & Tunics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemBadge">Tag / Badge</label>
+            <input type="text" id="itemBadge" class="form-input" placeholder="New Arrival, Bestseller..." />
+          </div>
+          <div class="form-group">
+            <label for="itemPrice">Selling Price *</label>
+            <input type="number" id="itemPrice" class="form-input" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="itemComparePrice">Compare-at Price</label>
+            <input type="number" id="itemComparePrice" class="form-input" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="itemStock">Stock Quantity *</label>
+            <input type="number" id="itemStock" class="form-input" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="itemSizes">Sizes (comma separated)</label>
+            <input type="text" id="itemSizes" class="form-input" value="XS, S, M, L, XL" />
+          </div>
+          <div class="form-group">
+            <label for="itemFabric">Fabric</label>
+            <input type="text" id="itemFabric" class="form-input" placeholder="Pure Silk / Linen" />
+          </div>
+          <div class="form-group">
+            <label for="itemColor">Color / Shade</label>
+            <input type="text" id="itemColor" class="form-input" placeholder="Dusty Rose" />
+          </div>
+          <div class="form-group">
+            <label for="itemImageUrl">Add Photo URL</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="itemImageUrl" class="form-input" placeholder="images/hero-atelier.jpg" style="flex:1;" />
+              <button type="button" class="btn btn-outline btn-sm" id="addGalleryUrlBtn">+ Add</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="itemImageFile">Or Upload Multiple Photos</label>
+            <input type="file" id="itemImageFile" accept="image/*" multiple class="form-input" />
+          </div>
+          <div class="form-group full">
+            <label>Product Photo Gallery (<span id="galleryCount">1</span>)</label>
+            <div class="admin-gallery-list" id="adminGalleryList"></div>
+          </div>
+          <div class="form-group">
+            <label for="itemVideoUrl">Product Video URL (MP4 / YouTube)</label>
+            <input type="text" id="itemVideoUrl" class="form-input" placeholder="https://... or upload video" />
+          </div>
+          <div class="form-group">
+            <label for="itemVideoFile">Or Upload Product Video</label>
+            <input type="file" id="itemVideoFile" accept="video/*" class="form-input" />
+          </div>
+          <div class="form-group full">
+            <label for="itemDesc">Description</label>
+            <textarea id="itemDesc" rows="3" class="form-input" placeholder="Describe the silhouette, embroidery, and styling..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Item to Storefront</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual WhatsApp / IG Enquiry Log Modal -->
+  <div class="modal-backdrop" id="manualEnqModal">
+    <div class="modal-box" style="max-width: 540px; padding: 28px;">
+      <button class="modal-close" id="closeManualEnqModal">✕</button>
+      <h2 style="font-family: var(--font-serif); font-size: 1.7rem; margin-bottom: 14px;">Log WhatsApp / Instagram Enquiry</h2>
+      <form id="manualEnqForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mEnqChannel">Channel</label>
+            <select id="mEnqChannel" class="form-input">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Website">Website / Phone</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mEnqName">Customer Name / Handle *</label>
+            <input type="text" id="mEnqName" class="form-input" placeholder="e.g. @sara.malhotra" required />
+          </div>
+          <div class="form-group">
+            <label for="mEnqContact">Phone / IG Handle *</label>
+            <input type="text" id="mEnqContact" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="mEnqProduct">Product</label>
+            <select id="mEnqProduct" class="form-input"></select>
+          </div>
+          <div class="form-group full">
+            <label for="mEnqMsg">Enquiry Details *</label>
+            <textarea id="mEnqMsg" rows="3" class="form-input" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Save Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

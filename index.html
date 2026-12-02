@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Atelier — Aesthetic Ladies' Wear Boutique</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="announcement-bar" id="announcementBar">
+    Complimentary Styling & Express Worldwide Enquiries via WhatsApp & Instagram
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <img id="headerLogoImg" src="" alt="Brand Logo" class="brand-logo-img" style="display: none;" />
+        <div class="brand-text-col">
+          <span class="brand-name" id="headerBrandName">Aurelia Atelier</span>
+          <span class="brand-sub" id="headerBrandTag">Curated Ladies' Wear</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#enquire">Enquire</a>
+        <a href="#lookbook">Atelier Promise</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="wishlistToggleBtn" title="Saved Items">
+          ♥ Saved (<span id="wishlistCount">0</span>)
+        </button>
+        <div id="userAuthArea">
+          <button class="btn btn-outline btn-sm" id="openUserAuthBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-eyebrow">Resort & Festive Edit ’26</span>
+            <h1 class="hero-title">
+              Draped in <em>Quiet Luxury</em> & Artisanal Grace
+            </h1>
+            <p class="hero-desc">
+              Explore handwoven Banarasi silks, fluid champagne gowns, and tailored linen co-ords. Enquire directly on WhatsApp or Instagram for custom sizing, fabric swatches, and instant styling.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#collection" class="btn btn-primary">Explore Collection</a>
+              <button class="btn btn-whatsapp" id="heroWhatsappBtn">WhatsApp Concierge</button>
+              <button class="btn btn-instagram" id="heroInstaBtn">Instagram DM</button>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <strong id="metricStyles">6+</strong>
+                <span>Curated Silhouettes</span>
+              </div>
+              <div class="hero-metric">
+                <strong>24h</strong>
+                <span>Tailoring & Styling Reply</span>
+              </div>
+              <div class="hero-metric">
+                <strong>100%</strong>
+                <span>Artisanal Craftsmanship</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="images/hero-atelier.jpg" alt="Aurelia Atelier Champagne Silk Gown" />
+            <div class="hero-float-card">
+              <div>
+                <div style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600;">Champagne Draped Silk Gown</div>
+                <div style="font-size: 0.78rem; color: var(--ink-secondary);">Mulberry Satin Silk • Ready to Enquire</div>
+              </div>
+              <a href="#collection" class="btn btn-gold btn-sm">View Piece</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Strip -->
+    <div class="editorial-strip">
+      <div class="container strip-track">
+        <span>Handwoven Banarasi Silks</span>
+        <span>Bespoke Bridal Tailoring</span>
+        <span>Complimentary WhatsApp Styling</span>
+        <span>Worldwide Express Dispatch</span>
+      </div>
+    </div>
+
+    <!-- Signature Edits Visual Showcase -->
+    <section class="section" style="padding-bottom: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="hero-eyebrow" style="margin-bottom: 6px;">Signature Edits</span>
+            <h2 class="section-title">Curated by Occasion</h2>
+          </div>
+          <a href="#collection" class="btn btn-outline btn-sm">View All Pieces</a>
+        </div>
+        <div class="edits-grid">
+          <div class="edit-card" onclick="document.querySelector('[data-cat=\'Sarees & Ethnic\']').click(); document.getElementById('collection').scrollIntoView({behavior:'smooth'});">
+            <img src="images/silk-saree.jpg" alt="Heritage Banarasi Silks" />
+            <div class="edit-overlay">
+              <span class="edit-label">Heritage Weaves</span>
+              <h3 class="edit-title">Banarasi &amp; Silk Sarees</h3>
+            </div>
+          </div>
+          <div class="edit-card" onclick="document.querySelector('[data-cat=\'Dresses & Gowns\']').click(); document.getElementById('collection').scrollIntoView({behavior:'smooth'});">
+            <img src="images/hero-atelier.jpg" alt="Evening Satin Gowns" />
+            <div class="edit-overlay">
+              <span class="edit-label">Soirée Edit</span>
+              <h3 class="edit-title">Draped Dresses &amp; Gowns</h3>
+            </div>
+          </div>
+          <div class="edit-card" onclick="document.querySelector('[data-cat=\'Bridal & Festive\']').click(); document.getElementById('collection').scrollIntoView({behavior:'smooth'});">
+            <img src="images/anarkali-gown.jpg" alt="Bridal & Festive Anarkalis" />
+            <div class="edit-overlay">
+              <span class="edit-label">Atelier Couture</span>
+              <h3 class="edit-title">Bridal &amp; Festive Ensembles</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">The Curated Collection</h2>
+            <p class="section-subtitle">Live stock availability updated by our atelier. Click any piece for measurements & instant enquiry.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="category-pills" id="categoryPills">
+            <button class="pill active" data-cat="All">All</button>
+            <button class="pill" data-cat="Sarees & Ethnic">Sarees & Ethnic</button>
+            <button class="pill" data-cat="Dresses & Gowns">Dresses & Gowns</button>
+            <button class="pill" data-cat="Co-ord Sets">Co-ord Sets</button>
+            <button class="pill" data-cat="Bridal & Festive">Bridal & Festive</button>
+            <button class="pill" data-cat="Kurtis & Tunics">Kurtis & Tunics</button>
+          </div>
+
+          <div class="search-sort">
+            <input type="search" id="searchInput" class="input-control" placeholder="Search dresses, silk, SKU..." />
+            <select id="sortSelect" class="input-control">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="stock-desc">In Stock First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Atelier Promise / Lookbook Values -->
+    <section class="section" id="lookbook" style="padding-top: 12px;">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Live Stock Transparency</div>
+            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">Real-Time Boutique Inventory</div>
+            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">See exact piece availability before you enquire — updated directly from our admin studio.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Direct Concierge</div>
+            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">WhatsApp & Instagram DMs</div>
+            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">Pre-filled product details, SKU, and your selected size sent straight to our stylists.</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Bespoke Fit</div>
+            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">Custom Tailoring Support</div>
+            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">Need sleeve adjustments or custom blouse stitching? Mention it in your enquiry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="hero-eyebrow" style="margin-bottom: 6px;">Client Love</span>
+            <h2 class="section-title">Reviews from Our Patrons</h2>
+            <p class="section-subtitle">Real stories from women styled by our atelier — share your experience below.</p>
+          </div>
+          <div style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--gold-dark);" id="avgRatingDisplay">
+            ★★★★★ 5.0 Average
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-grid" id="reviewsList"></div>
+
+          <div class="form-card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 6px;">Add a Customer Review</h3>
+            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-bottom: 16px;">Loved your saree, gown, or co-ord set? Leave a rating for future shoppers.</p>
+            <form id="customerReviewForm">
+              <div class="form-group">
+                <label>Your Rating</label>
+                <div class="star-picker" id="reviewStarPicker">
+                  <button type="button" class="star-btn active" data-star="1">★</button>
+                  <button type="button" class="star-btn active" data-star="2">★</button>
+                  <button type="button" class="star-btn active" data-star="3">★</button>
+                  <button type="button" class="star-btn active" data-star="4">★</button>
+                  <button type="button" class="star-btn active" data-star="5">★</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="revName">Your Name *</label>
+                <input type="text" id="revName" class="form-input" placeholder="e.g. Priya Verma" required />
+              </div>
+              <div class="form-group">
+                <label for="revProduct">Piece Purchased / Reviewed</label>
+                <select id="revProduct" class="form-input"></select>
+              </div>
+              <div class="form-group">
+                <label for="revComment">Your Review *</label>
+                <textarea id="revComment" rows="3" class="form-input" placeholder="Share how the fabric, fit, and styling felt..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Publish Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Enquiry Section -->
+    <section class="section enquiry-section" id="enquire">
+      <div class="container">
+        <div class="enquiry-grid">
+          <div>
+            <span class="hero-eyebrow">Personal Styling & Orders</span>
+            <h2 class="section-title">Connect With Our Atelier</h2>
+            <p class="section-subtitle" style="margin-top: 8px;">
+              Have a question about sizing, custom bridal orders, or bulk festive styling? Send us a direct customer enquiry or reach us on WhatsApp and Instagram.
+            </p>
+
+            <div class="channel-cards">
+              <div class="channel-card">
+                <div>
+                  <strong style="display: block;">WhatsApp Concierge</strong>
+                  <span style="font-size: 0.82rem; color: var(--ink-secondary);" id="displayWhatsapp">+91 98765 43210</span>
+                </div>
+                <button class="btn btn-whatsapp btn-sm" id="cardWhatsappBtn">Chat Now</button>
+              </div>
+              <div class="channel-card">
+                <div>
+                  <strong style="display: block;">Instagram Boutique</strong>
+                  <span style="font-size: 0.82rem; color: var(--ink-secondary);" id="displayInstagram">@aurelia.atelier</span>
+                </div>
+                <button class="btn btn-instagram btn-sm" id="cardInstaBtn">Open IG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 16px;">Send a Customer Enquiry</h3>
+            <form id="customerEnquiryForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="enqName">Your Name *</label>
+                  <input type="text" id="enqName" class="form-input" placeholder="e.g. Priya Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="enqContact">WhatsApp / Phone / Email *</label>
+                  <input type="text" id="enqContact" class="form-input" placeholder="+91 98..." required />
+                </div>
+                <div class="form-group">
+                  <label for="enqProduct">Interested Piece</label>
+                  <select id="enqProduct" class="form-input"></select>
+                </div>
+                <div class="form-group">
+                  <label for="enqChannel">Preferred Reply Channel</label>
+                  <select id="enqChannel" class="form-input">
+                    <option value="Website">Website / Call Back</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Instagram">Instagram DM</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="enqMessage">Your Message / Size / Customizations *</label>
+                  <textarea id="enqMessage" rows="3" class="form-input" placeholder="Share your preferred size, event date, or any customization request..." required></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry to Atelier</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" id="footerBrandName">Aurelia Atelier</div>
+          <p style="font-size: 0.86rem; color: #D6D3D1; margin-top: 10px; max-width: 340px;" id="footerAddress">
+            14, Heritage Courtyard, Bandra West, Mumbai
+          </p>
+        </div>
+        <div>
+          <strong style="font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;">Quick Links</strong>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-size: 0.88rem; color: #D6D3D1;">
+            <a href="#collection">Shop Collection</a>
+            <a href="#reviews">Client Reviews</a>
+            <a href="#enquire">Customer Enquiry</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;">Connect</strong>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-size: 0.88rem; color: #D6D3D1;">
+            <span id="footerEmail">concierge@aureliaatelier.com</span>
+            <span id="footerInsta">@aurelia.atelier</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 <span id="footerCopyBrand">Aurelia Atelier</span>. All rights reserved.</span>
+        <span>Crafted for effortless elegance.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeProductModal" aria-label="Close">✕</button>
+      <div class="detail-layout" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Customer Login / Register Modal -->
+  <div class="modal-backdrop" id="userAuthModal">
+    <div class="modal-box" style="max-width: 440px; padding: 30px;">
+      <button class="modal-close" id="closeUserAuthModal" aria-label="Close">✕</button>
+      <div style="text-align: center; margin-bottom: 16px;">
+        <span class="brand-sub">Patron Access</span>
+        <h3 style="font-family: var(--font-serif); font-size: 1.9rem; margin-top: 2px;">Welcome to Aurelia</h3>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-authtab="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-authtab="register">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="userSignInForm">
+        <div class="form-group">
+          <label for="uLoginEmail">Email Address *</label>
+          <input type="email" id="uLoginEmail" class="form-input" placeholder="priya@aurelia.com" required />
+        </div>
+        <div class="form-group">
+          <label for="uLoginPass">Password *</label>
+          <input type="password" id="uLoginPass" class="form-input" placeholder="••••••" required />
+        </div>
+        <div id="userLoginError" style="color: #991B1B; font-size: 0.82rem; margin-bottom: 10px; display: none;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        <div style="margin-top: 14px; text-align: center; font-size: 0.78rem; color: var(--ink-muted);">
+          Demo Patron: <code>priya@aurelia.com</code> / <code>123456</code>
+          <button type="button" id="fillDemoUserBtn" style="background:none; border:none; color:var(--gold-dark); font-weight:600; cursor:pointer; text-decoration:underline; margin-left:4px;">Fill Demo</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="userRegisterForm" style="display: none;">
+        <div class="form-group">
+          <label for="uRegName">Full Name *</label>
+          <input type="text" id="uRegName" class="form-input" placeholder="e.g. Ananya Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="uRegEmail">Email Address *</label>
+          <input type="email" id="uRegEmail" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="uRegPhone">WhatsApp / Phone</label>
+          <input type="text" id="uRegPhone" class="form-input" placeholder="+91 98..." />
+        </div>
+        <div class="form-group">
+          <label for="uRegPass">Password *</label>
+          <input type="password" id="uRegPass" class="form-input" minlength="4" required />
+        </div>
+        <div id="userRegError" style="color: #991B1B; font-size: 0.82rem; margin-bottom: 10px; display: none;"></div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Create Patron Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-backdrop" id="wishlistModal">
+    <div class="modal-box" style="max-width: 560px; padding: 28px;">
+      <button class="modal-close" id="closeWishlistModal" aria-label="Close">✕</button>
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 14px;">Your Saved Pieces</h3>
+      <div id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp & Instagram Dock -->
+  <div class="floating-dock">
+    <button class="float-btn" style="background: var(--whatsapp);" id="floatWhatsapp" title="Enquire on WhatsApp">WA</button>
+    <button class="float-btn" style="background: var(--instagram);" id="floatInstagram" title="Enquire on Instagram">IG</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/storefront.js"></script>
+</body>
+</html>
