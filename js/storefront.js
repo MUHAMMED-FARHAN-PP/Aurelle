@@ -213,34 +213,6 @@
     return list;
   }
 
-  function renderTrending() {
-    const track = document.getElementById('trendingTrack');
-    if (!track) return;
-    const products = AureliaStore.getProducts();
-    if (!products.length) return;
-    const featured = products.filter(p => p.featured);
-    const source = featured.length >= 3 ? featured : products;
-    const itemsHtml = source.map(p => {
-      const photos = Array.isArray(p.images) && p.images.length ? p.images : [p.image];
-      return `
-        <div class="trending-card" data-open="${p.id}">
-          <img src="${photos[0]}" alt="${p.name}" />
-          <span class="trending-card-tag">${p.badge || p.category}</span>
-          <div class="trending-card-overlay">
-            <div class="trending-card-title">${p.name}</div>
-            <div class="trending-card-price">${AureliaStore.formatPrice(p.price)}</div>
-          </div>
-        </div>`;
-    }).join('');
-    // Duplicate track items for seamless infinite auto-scroll
-    track.innerHTML = itemsHtml + itemsHtml;
-
-    track.addEventListener('click', e => {
-      const card = e.target.closest('[data-open]');
-      if (card) openProductModal(card.dataset.open);
-    });
-  }
-
   function renderProducts() {
     const list = getFilteredProducts();
     if (!list.length) {
@@ -730,7 +702,6 @@
   applySettings();
   saveWishlist();
   populateEnquiryProductSelect();
-  renderTrending();
   renderProducts();
   renderReviews();
   renderUserAuth();

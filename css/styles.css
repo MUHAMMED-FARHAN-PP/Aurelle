@@ -317,129 +317,6 @@ button, input, select, textarea {
   letter-spacing: 0.11em;
 }
 
-/* ---------- Auto-Scrolling Trending Products ---------- */
-.trending-section {
-  padding: 16px 0 18px;
-  border-bottom: 1px solid var(--border-soft);
-  background: var(--bg-ivory);
-  overflow: hidden;
-}
-
-.trending-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.trending-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-primary);
-}
-
-.trending-marquee-wrap {
-  overflow: hidden;
-  width: 100%;
-  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-}
-
-.trending-track {
-  display: flex;
-  gap: 14px;
-  width: max-content;
-  animation: trendingScroll 28s linear infinite;
-  will-change: transform;
-  padding: 2px 0 4px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .trending-marquee-wrap:hover .trending-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes trendingScroll {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
-}
-
-.trending-card {
-  position: relative;
-  width: 195px;
-  height: 255px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  cursor: pointer;
-  border: 1px solid var(--border-soft);
-  background: var(--bg-cream);
-  transition: var(--transition);
-}
-
-.trending-card:hover {
-  border-color: var(--ink-primary);
-}
-
-.trending-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.65s ease;
-}
-
-.trending-card:hover img {
-  transform: scale(1.04);
-}
-
-.trending-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(20, 20, 20, 0.82) 0%, rgba(20, 20, 20, 0.15) 45%, transparent 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 14px 12px;
-  color: #fff;
-}
-
-.trending-card-tag {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--ink-primary);
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  font-size: 0.58rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.trending-card-title {
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  font-weight: 500;
-  line-height: 1.15;
-  color: #fff;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.trending-card-price {
-  font-size: 0.76rem;
-  font-weight: 400;
-  color: #EAE6E0;
-  margin-top: 4px;
-}
-
 /* ---------- Full-Bleed Editorial Hero (Aurelien Reference) ---------- */
 .hero {
   padding: 0;
@@ -1704,7 +1581,6 @@ th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color
 
 @media (max-width: 900px) {
   main { display: flex; flex-direction: column; }
-  #trendingSection { order: 0; width: 100%; min-width: 0; }
   #collection { order: 1; padding-top: 20px; }
   .signature-edits-section { order: 2; padding-top: 12px; }
   .hero { order: 3; }
@@ -1712,7 +1588,6 @@ th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color
   #reviews { order: 5; }
   #enquire { order: 6; }
 
-  .trending-track { animation-duration: 20s; }
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
 
@@ -1771,7 +1646,6 @@ th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color
   .header-actions .btn-sm, .user-pill-badge { padding: 5px 8px; font-size: 0.64rem; letter-spacing: 0.05em; }
   .mobile-menu-btn { width: 32px; height: 32px; font-size: 0.95rem; }
   .detail-actions-stack .btn { width: 100%; max-width: 100%; white-space: normal; text-align: center; padding: 11px 12px; font-size: 0.68rem; }
-  .trending-card { width: 158px; height: 214px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .product-title { font-size: 0.82rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .product-fabric { font-size: 0.68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
