@@ -126,7 +126,7 @@
     if (revProdEl) {
       revProdEl.innerHTML = `<option value="">Boutique Experience</option>` + optionsHtml;
     }
-    document.getElementById('metricStyles').textContent = `${products.length}+`;
+    document.getElementById('metricStyles').textContent = `${products.length}`;
   }
 
   function renderUserAuth() {
@@ -313,74 +313,71 @@
     if (p.videoUrl) {
       mediaItems.push({ type: 'video', src: p.videoUrl, label: 'Video' });
     }
-    let currentMediaIdx = 0;
     let selectedSize = p.sizes[0] || 'Free Size';
-    const discountPct = p.comparePrice > p.price
-      ? Math.round(((p.comparePrice - p.price) / p.comparePrice) * 100)
-      : 0;
+
+    const related = AureliaStore.getProducts().filter(item => item.id !== p.id).slice(0, 2);
+    const pairPhotos = photos.slice(0, 2);
 
     els.productModalContent.innerHTML = `
       <div class="detail-img">
-        <div class="detail-stage" id="detailMediaStage">
-          <img src="${photos[0]}" alt="${p.name}" />
-          ${mediaItems.length > 1 ? `<span class="stage-counter-pill" id="stageCounterPill">1 / ${mediaItems.length}</span>` : ''}
-          ${mediaItems.length > 1 ? `
-            <button type="button" class="stage-nav-btn stage-nav-prev" id="stagePrevBtn" aria-label="Previous view">‹</button>
-            <button type="button" class="stage-nav-btn stage-nav-next" id="stageNextBtn" aria-label="Next view">›</button>
-          ` : ''}
-          <span class="zoom-hint-pill" id="stageZoomHint">🔍 Click to Zoom</span>
-        </div>
-        <div class="detail-thumbs" id="detailThumbs">
-          ${mediaItems.map((item, idx) => `
-            <div class="detail-thumb-wrap">
-              <button type="button" class="detail-thumb ${item.type === 'video' ? 'detail-thumb-video' : ''} ${idx === 0 ? 'active' : ''}" data-media-idx="${idx}" title="${item.label}">
-                ${item.type === 'video'
-                  ? `<span style="font-size:1.1rem;">▶</span><span>Video</span>`
-                  : `<img src="${item.src}" alt="${p.name} ${item.label}" />`}
-              </button>
-              <span class="detail-thumb-label">${item.label}</span>
+        <div class="detail-pair-grid ${pairPhotos.length === 1 ? 'single' : ''}" id="detailStageWrap">
+          ${pairPhotos.map((src, i) => `
+            <div class="detail-stage-tile" data-zoom-tile>
+              <img src="${src}" alt="${p.name} view ${i + 1}" />
+              <span class="tile-plus-badge">+</span>
             </div>
           `).join('')}
         </div>
+        ${mediaItems.length > 1 ? `
+          <div class="detail-thumbs" id="detailThumbs">
+            ${mediaItems.map((item, idx) => `
+              <div class="detail-thumb-wrap">
+                <button type="button" class="detail-thumb ${item.type === 'video' ? 'detail-thumb-video' : ''} ${idx === 0 ? 'active' : ''}" data-media-idx="${idx}" title="${item.label}">
+                  ${item.type === 'video'
+                    ? `<span style="font-size:1rem;">▶</span><span>Video</span>`
+                    : `<img src="${item.src}" alt="${p.name} ${item.label}" />`}
+                </button>
+                <span class="detail-thumb-label">${item.label}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
       </div>
+
       <div class="detail-body">
-        <div class="product-meta-row">
-          <span class="product-cat">${p.category} • ${p.sku}</span>
+        <div class="detail-breadcrumb">ALL / ${p.category} / ${p.name}</div>
+
+        <div class="detail-title-price-row">
+          <h2>${p.name}</h2>
+          <span class="detail-price-text">${AureliaStore.formatPrice(p.price)}</span>
+        </div>
+
+        <div class="detail-info-tabs" id="detailInfoTabs">
+          <button type="button" class="detail-tab-btn active" data-dtab="desc">Description</button>
+          <button type="button" class="detail-tab-btn" data-dtab="mat">Material</button>
+          <button type="button" class="detail-tab-btn" data-dtab="pay">Enquiry &amp; Fit</button>
+        </div>
+        <div class="detail-tab-panel" id="detailTabPanel">
+          ${p.description}
+        </div>
+
+        <div class="detail-attr-row">
+          <div class="detail-attr-group">
+            <span class="detail-attr-label">Color</span>
+            <span class="color-dot" style="background: #EAE4DA;" title="${p.color}"></span>
+            <span style="font-size:0.74rem; color:var(--ink-secondary);">${p.color}</span>
+          </div>
+          <div class="detail-attr-group">
+            <span class="detail-attr-label">Sizes</span>
+            <div class="size-pills" id="modalSizePills">
+              ${p.sizes.map((sz, i) => `<button type="button" class="size-pill ${i === 0 ? 'active' : ''}" data-size="${sz}">${sz}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <span class="badge ${stockInfo.className}">${stockInfo.label}</span>
-        </div>
-        <h2 style="font-family: var(--font-serif); font-size: 2.15rem; font-weight: 600; line-height: 1.12; margin: 8px 0 10px;">${p.name}</h2>
-        <div class="product-price-row" style="border-top:none; padding-top:0; margin-bottom:14px;">
-          <span class="price-now" style="font-size: 1.45rem;">${AureliaStore.formatPrice(p.price)}</span>
-          ${p.comparePrice > p.price ? `<span class="price-old">${AureliaStore.formatPrice(p.comparePrice)}</span>` : ''}
-          ${discountPct > 0 ? `<span class="detail-savings-pill">Save ${discountPct}%</span>` : ''}
-        </div>
-        <p style="font-size: 0.92rem; color: var(--ink-secondary); margin-bottom: 18px; line-height: 1.65;">${p.description}</p>
-
-        <div class="detail-spec-grid">
-          <div class="detail-spec-item">
-            <span>Fabric &amp; Weave</span>
-            <strong>${p.fabric || 'Artisanal Silk'}</strong>
-          </div>
-          <div class="detail-spec-item">
-            <span>Color Palette</span>
-            <strong>${p.color || 'Classic Ivory'}</strong>
-          </div>
-          <div class="detail-spec-item">
-            <span>Studio Stock</span>
-            <strong>${p.stock > 0 ? `${p.stock} piece(s) ready` : 'Made to Order'}</strong>
-          </div>
-          <div class="detail-spec-item">
-            <span>Tailoring</span>
-            <strong>Custom Fit Available</strong>
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-secondary);">Select Preferred Size</span>
-          <span style="font-size: 0.74rem; color: var(--gold-dark);">Bespoke sizing via WhatsApp</span>
-        </div>
-        <div class="size-pills" id="modalSizePills">
-          ${p.sizes.map((sz, i) => `<button class="size-pill ${i === 0 ? 'active' : ''}" data-size="${sz}">${sz}</button>`).join('')}
+          <span style="font-size:0.7rem; color:var(--ink-muted);">SKU: ${p.sku}</span>
         </div>
 
         <div class="detail-actions-stack">
@@ -391,72 +388,95 @@
           </div>
         </div>
 
-        <div class="detail-trust-bar">
-          <span>✦ Artisanal Craft</span>
-          <span>✦ Express Dispatch</span>
-          <span>✦ Direct Stylist Support</span>
+        <div class="detail-accordions" id="detailAccordions">
+          <div class="detail-acc-item">
+            <button type="button" class="detail-acc-btn">⌄ Care</button>
+            <div class="detail-acc-body">Dry clean only. Store wrapped in breathable muslin away from direct sunlight.</div>
+          </div>
+          <div class="detail-acc-item">
+            <button type="button" class="detail-acc-btn">⌄ Shipping &amp; Tailoring</button>
+            <div class="detail-acc-body">Ready pieces dispatch within 24–48 hours. Custom blouse &amp; sleeve tailoring takes 3–5 business days.</div>
+          </div>
+          <div class="detail-acc-item">
+            <button type="button" class="detail-acc-btn">⌄ Returns &amp; Exchanges</button>
+            <div class="detail-acc-body">Complimentary size exchange within 7 days on standard non-customized silhouettes.</div>
+          </div>
         </div>
+
+        ${related.length ? `
+          <div class="complete-look-wrap">
+            <div class="complete-look-title">Complete the Look With</div>
+            <div class="complete-look-grid">
+              ${related.map(r => `
+                <div class="complete-look-card" data-open-rel="${r.id}">
+                  <img src="${(Array.isArray(r.images) && r.images[0]) || r.image}" alt="${r.name}" />
+                  <span>${r.name}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
     `;
 
     els.productModal.classList.add('open');
 
+    const stageWrap = document.getElementById('detailStageWrap');
     const thumbsEl = document.getElementById('detailThumbs');
-    const stageEl = document.getElementById('detailMediaStage');
 
-    function showMediaAt(idx) {
-      currentMediaIdx = (idx + mediaItems.length) % mediaItems.length;
-      const item = mediaItems[currentMediaIdx];
-      thumbsEl.querySelectorAll('.detail-thumb').forEach((t, i) => t.classList.toggle('active', i === currentMediaIdx));
-      stageEl.classList.remove('zoomed');
-      const navHtml = mediaItems.length > 1
-        ? `<span class="stage-counter-pill" id="stageCounterPill">${currentMediaIdx + 1} / ${mediaItems.length}</span>
-           <button type="button" class="stage-nav-btn stage-nav-prev" id="stagePrevBtn" aria-label="Previous view">‹</button>
-           <button type="button" class="stage-nav-btn stage-nav-next" id="stageNextBtn" aria-label="Next view">›</button>`
-        : '';
-      if (item.type === 'video') {
-        stageEl.style.cursor = 'default';
-        stageEl.innerHTML = `${renderVideoPlayer(item.src)}${navHtml}`;
-      } else {
-        stageEl.style.cursor = 'zoom-in';
-        stageEl.innerHTML = `<img src="${item.src}" alt="${p.name} ${item.label}" />${navHtml}<span class="zoom-hint-pill" id="stageZoomHint">🔍 Click to Zoom</span>`;
-      }
+    if (stageWrap) {
+      stageWrap.addEventListener('click', e => {
+        const tile = e.target.closest('[data-zoom-tile]');
+        if (!tile) return;
+        tile.classList.toggle('zoomed');
+      });
+      stageWrap.addEventListener('mousemove', e => {
+        const tile = e.target.closest('[data-zoom-tile]');
+        if (!tile || !tile.classList.contains('zoomed')) return;
+        const img = tile.querySelector('img');
+        if (!img) return;
+        const rect = tile.getBoundingClientRect();
+        img.style.transformOrigin = `${((e.clientX - rect.left) / rect.width) * 100}% ${((e.clientY - rect.top) / rect.height) * 100}%`;
+      });
     }
 
-    if (thumbsEl && stageEl) {
+    if (thumbsEl && stageWrap) {
       thumbsEl.addEventListener('click', e => {
         const thumb = e.target.closest('.detail-thumb');
         if (!thumb) return;
-        showMediaAt(Number(thumb.dataset.mediaIdx));
-      });
-
-      stageEl.addEventListener('click', e => {
-        if (e.target.closest('#stagePrevBtn')) {
-          e.stopPropagation();
-          showMediaAt(currentMediaIdx - 1);
-          return;
+        const idx = Number(thumb.dataset.mediaIdx);
+        const item = mediaItems[idx];
+        thumbsEl.querySelectorAll('.detail-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+        if (item.type === 'video') {
+          stageWrap.className = 'detail-pair-grid single';
+          stageWrap.innerHTML = `<div class="detail-stage-tile" style="cursor:default;">${renderVideoPlayer(item.src)}</div>`;
+        } else {
+          stageWrap.className = 'detail-pair-grid single';
+          stageWrap.innerHTML = `<div class="detail-stage-tile" data-zoom-tile><img src="${item.src}" alt="${p.name} ${item.label}" /><span class="tile-plus-badge">+</span></div>`;
         }
-        if (e.target.closest('#stageNextBtn')) {
-          e.stopPropagation();
-          showMediaAt(currentMediaIdx + 1);
-          return;
-        }
-        const img = stageEl.querySelector('img');
-        if (!img) return;
-        stageEl.classList.toggle('zoomed');
-        const hint = document.getElementById('stageZoomHint');
-        if (hint) hint.textContent = stageEl.classList.contains('zoomed') ? '✕ Click to Reset' : '🔍 Click to Zoom';
-      });
-
-      stageEl.addEventListener('mousemove', e => {
-        const img = stageEl.querySelector('img');
-        if (!img || !stageEl.classList.contains('zoomed')) return;
-        const rect = stageEl.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        img.style.transformOrigin = `${x}% ${y}%`;
       });
     }
+
+    const tabPanel = document.getElementById('detailTabPanel');
+    document.getElementById('detailInfoTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.detail-tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#detailInfoTabs .detail-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (btn.dataset.dtab === 'desc') tabPanel.textContent = p.description;
+      else if (btn.dataset.dtab === 'mat') tabPanel.textContent = `Crafted in ${p.fabric || 'artisanal fabric'} in ${p.color}. Hand-finished in our atelier.`;
+      else tabPanel.textContent = 'Enquire directly via WhatsApp or Instagram DM for custom measurements, fabric swatches, and styling advice.';
+    });
+
+    document.getElementById('detailAccordions').addEventListener('click', e => {
+      const btn = e.target.closest('.detail-acc-btn');
+      if (!btn) return;
+      btn.closest('.detail-acc-item').classList.toggle('open');
+    });
+
+    els.productModalContent.querySelectorAll('[data-open-rel]').forEach(card => {
+      card.addEventListener('click', () => openProductModal(card.dataset.openRel));
+    });
 
     const sizeContainer = document.getElementById('modalSizePills');
     const waBtn = document.getElementById('modalWaBtn');

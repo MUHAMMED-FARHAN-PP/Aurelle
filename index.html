@@ -60,69 +60,111 @@
       </div>
     </section>
 
-    <!-- Hero Section -->
+    <!-- Full-Bleed Editorial Hero (Aurelien Quiet Luxury Style) -->
     <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Resort &amp; Festive Edit ’26</span>
+          <h1 class="hero-title">
+            Timeless Design.<br/><em>Modern Essence.</em>
+          </h1>
+          <p class="hero-desc">
+            Discover effortless ladies’ silhouettes — handwoven Banarasi silks, draped satin gowns, and tailored linen co-ords crafted for a life well-lived.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#collection" class="btn btn-primary">Explore Collection</a>
+            <button class="btn btn-light" id="heroWhatsappBtn">WhatsApp Concierge</button>
+            <button class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" id="heroInstaBtn">Instagram</button>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="images/hero-atelier.jpg" alt="Aurelia Atelier Champagne Silk Gown" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section (Shop by Category Sidebar + Grid) -->
+    <section class="section" id="collection">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <span class="hero-eyebrow">Resort & Festive Edit ’26</span>
-            <h1 class="hero-title">
-              Draped in <em>Quiet Luxury</em> & Artisanal Grace
-            </h1>
-            <p class="hero-desc">
-              Explore handwoven Banarasi silks, fluid champagne gowns, and tailored linen co-ords. Enquire directly on WhatsApp or Instagram for custom sizing, fabric swatches, and instant styling.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#collection" class="btn btn-primary">Explore Collection</a>
-              <button class="btn btn-whatsapp" id="heroWhatsappBtn">WhatsApp Concierge</button>
-              <button class="btn btn-instagram" id="heroInstaBtn">Instagram DM</button>
+        <div class="shop-layout">
+          <aside>
+            <h2 class="category-sidebar-title">Shop by Category</h2>
+            <div class="category-pills" id="categoryPills">
+              <button class="pill active" data-cat="All">View All (<span id="metricStyles">6</span>)</button>
+              <button class="pill" data-cat="Sarees & Ethnic">Sarees &amp; Ethnic</button>
+              <button class="pill" data-cat="Dresses & Gowns">Dresses &amp; Gowns</button>
+              <button class="pill" data-cat="Co-ord Sets">Co-ord Sets</button>
+              <button class="pill" data-cat="Bridal & Festive">Bridal &amp; Festive</button>
+              <button class="pill" data-cat="Kurtis & Tunics">Kurtis &amp; Tunics</button>
             </div>
-            <div class="hero-metrics">
-              <div class="hero-metric">
-                <strong id="metricStyles">6+</strong>
-                <span>Curated Silhouettes</span>
+          </aside>
+
+          <div>
+            <div class="toolbar-top">
+              <div>
+                <h2 class="section-title" style="font-size: 1.65rem;">The Curated Collection</h2>
+                <p class="section-subtitle">Click any piece for multi-angle details, video, &amp; instant styling enquiry.</p>
               </div>
-              <div class="hero-metric">
-                <strong>24h</strong>
-                <span>Tailoring & Styling Reply</span>
+              <div class="search-sort">
+                <input type="search" id="searchInput" class="input-control" placeholder="Search dresses, silk, SKU..." />
+                <select id="sortSelect" class="input-control">
+                  <option value="featured">Featured First</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="stock-desc">In Stock First</option>
+                </select>
               </div>
-              <div class="hero-metric">
-                <strong>100%</strong>
-                <span>Artisanal Craftsmanship</span>
-              </div>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Trust Strip -->
+    <section class="trust-strip" id="lookbook">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon">✦</span>
+            <div>
+              <strong>Live Atelier Stock</strong>
+              <span>Updated directly from studio</span>
             </div>
           </div>
-
-          <div class="hero-media">
-            <img src="images/hero-atelier.jpg" alt="Aurelia Atelier Champagne Silk Gown" />
-            <div class="hero-float-card">
-              <div>
-                <div style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600;">Champagne Draped Silk Gown</div>
-                <div style="font-size: 0.78rem; color: var(--ink-secondary);">Mulberry Satin Silk • Ready to Enquire</div>
-              </div>
-              <a href="#collection" class="btn btn-gold btn-sm">View Piece</a>
+          <div class="trust-item">
+            <span class="trust-icon">↺</span>
+            <div>
+              <strong>Bespoke Tailoring</strong>
+              <span>Custom fit &amp; sleeve options</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">💬</span>
+            <div>
+              <strong>WhatsApp Concierge</strong>
+              <span>Instant styling &amp; swatches</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">◎</span>
+            <div>
+              <strong>Instagram Boutique</strong>
+              <span>Direct DM lookbook orders</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Marquee Strip -->
-    <div class="editorial-strip">
-      <div class="container strip-track">
-        <span>Handwoven Banarasi Silks</span>
-        <span>Bespoke Bridal Tailoring</span>
-        <span>Complimentary WhatsApp Styling</span>
-        <span>Worldwide Express Dispatch</span>
-      </div>
-    </div>
-
     <!-- Signature Edits Visual Showcase -->
-    <section class="section signature-edits-section" style="padding-bottom: 12px;">
+    <section class="section signature-edits-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="hero-eyebrow" style="margin-bottom: 6px;">Signature Edits</span>
+            <span class="hero-eyebrow" style="color: var(--ink-muted); margin-bottom: 4px;">Signature Edits</span>
             <h2 class="section-title">Curated by Occasion</h2>
           </div>
           <a href="#collection" class="btn btn-outline btn-sm">View All Pieces</a>
@@ -148,64 +190,6 @@
               <span class="edit-label">Atelier Couture</span>
               <h3 class="edit-title">Bridal &amp; Festive Ensembles</h3>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Collection Section -->
-    <section class="section" id="collection">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">The Curated Collection</h2>
-            <p class="section-subtitle">Live stock availability updated by our atelier. Click any piece for measurements & instant enquiry.</p>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <div class="category-pills" id="categoryPills">
-            <button class="pill active" data-cat="All">All</button>
-            <button class="pill" data-cat="Sarees & Ethnic">Sarees & Ethnic</button>
-            <button class="pill" data-cat="Dresses & Gowns">Dresses & Gowns</button>
-            <button class="pill" data-cat="Co-ord Sets">Co-ord Sets</button>
-            <button class="pill" data-cat="Bridal & Festive">Bridal & Festive</button>
-            <button class="pill" data-cat="Kurtis & Tunics">Kurtis & Tunics</button>
-          </div>
-
-          <div class="search-sort">
-            <input type="search" id="searchInput" class="input-control" placeholder="Search dresses, silk, SKU..." />
-            <select id="sortSelect" class="input-control">
-              <option value="featured">Featured First</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="stock-desc">In Stock First</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-      </div>
-    </section>
-
-    <!-- Atelier Promise / Lookbook Values -->
-    <section class="section" id="lookbook" style="padding-top: 12px;">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Live Stock Transparency</div>
-            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">Real-Time Boutique Inventory</div>
-            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">See exact piece availability before you enquire — updated directly from our admin studio.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Direct Concierge</div>
-            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">WhatsApp & Instagram DMs</div>
-            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">Pre-filled product details, SKU, and your selected size sent straight to our stylists.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Bespoke Fit</div>
-            <div style="font-family: var(--font-serif); font-size: 1.35rem; margin-top: 6px; font-weight: 600;">Custom Tailoring Support</div>
-            <p style="font-size: 0.84rem; color: var(--ink-secondary); margin-top: 6px;">Need sleeve adjustments or custom blouse stitching? Mention it in your enquiry.</p>
           </div>
         </div>
       </div>
