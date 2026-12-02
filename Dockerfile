@@ -9,6 +9,10 @@ COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
 COPY images/ /usr/share/nginx/html/images/
 
-EXPOSE 80
+# Copy and prepare entrypoint for Render PORT + env vars
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+RUN sed -i 's/\r$//' /docker-entrypoint.sh && chmod +x /docker-entrypoint.sh
 
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 80 10000
+
+ENTRYPOINT ["/docker-entrypoint.sh"]

@@ -7,22 +7,27 @@ const STORE_KEY = 'aurelia_atelier_store_v1';
 const ADMIN_SESSION_KEY = 'aurelia_atelier_admin_session';
 const USER_SESSION_KEY = 'aurelia_atelier_user_session';
 
+const RUNTIME_ENV = (typeof window !== 'undefined' && window.__AURELIA_ENV__) ? window.__AURELIA_ENV__ : {};
+function envOr(key, fallback) {
+  return (RUNTIME_ENV[key] && String(RUNTIME_ENV[key]).trim() !== '') ? String(RUNTIME_ENV[key]).trim() : fallback;
+}
+
 const DEFAULT_STORE = {
   settings: {
-    brandName: 'Aurelia Atelier',
-    tagline: 'Timeless Silhouettes & Artisanal Ladies’ Wear',
+    brandName: envOr('brandName', 'Aurelia Atelier'),
+    tagline: envOr('tagline', 'Timeless Silhouettes & Artisanal Ladies’ Wear'),
     logoUrl: '',
     whatsappConnected: true,
-    whatsappNumber: '919876543210',
+    whatsappNumber: envOr('whatsappNumber', '919876543210'),
     whatsappGreeting: 'Hello Aurelia Atelier! I would like to enquire about:',
     instagramConnected: true,
-    instagramHandle: 'aurelia.atelier',
+    instagramHandle: envOr('instagramHandle', 'aurelia.atelier'),
     instagramTemplate: 'Hi @aurelia.atelier! I would love to enquire about:',
-    email: 'concierge@aureliaatelier.com',
-    address: '14, Heritage Courtyard, Bandra West, Mumbai',
-    currency: '₹',
-    adminUsername: 'admin',
-    adminPassword: 'admin123'
+    email: envOr('email', 'concierge@aureliaatelier.com'),
+    address: envOr('address', '14, Heritage Courtyard, Bandra West, Mumbai'),
+    currency: envOr('currency', '₹'),
+    adminUsername: envOr('adminUsername', 'admin'),
+    adminPassword: envOr('adminPassword', 'admin123')
   },
   products: [
     {
