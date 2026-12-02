@@ -324,6 +324,121 @@ button, input, select, textarea {
   font-size: 0.78rem;
 }
 
+/* ---------- Auto-Scrolling Trending Products Bar ---------- */
+.trending-section {
+  padding: 18px 0 10px;
+  border-bottom: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, var(--bg-ivory) 100%);
+  overflow: hidden;
+}
+
+.trending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.trending-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.trending-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.trending-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: trendingScroll 32s linear infinite;
+}
+
+.trending-marquee-wrap:hover .trending-track,
+.trending-marquee-wrap:active .trending-track {
+  animation-play-state: paused;
+}
+
+@keyframes trendingScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.trending-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 248px;
+  flex-shrink: 0;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 8px 10px 8px 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(26, 22, 20, 0.04);
+}
+
+.trending-card:hover {
+  border-color: var(--gold-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.trending-card img {
+  width: 58px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: var(--bg-cream);
+}
+
+.trending-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.trending-card-tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-dark);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.trending-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-card-price {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
 /* ---------- Editorial Hero Section ---------- */
 .hero {
   padding: 36px 0 42px;
@@ -1588,6 +1703,9 @@ th {
   main {
     display: flex;
     flex-direction: column;
+  }
+  #trendingSection {
+    order: 0;
   }
   #collection {
     order: 1;
