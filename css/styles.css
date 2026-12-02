@@ -359,21 +359,23 @@ button, input, select, textarea {
   display: flex;
   gap: 16px;
   width: max-content;
-  animation: trendingScroll 34s linear infinite;
+  animation: trendingScroll 28s linear infinite;
+  will-change: transform;
   padding: 4px 0 8px;
 }
 
-.trending-marquee-wrap:hover .trending-track,
-.trending-marquee-wrap:active .trending-track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .trending-marquee-wrap:hover .trending-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes trendingScroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -1734,6 +1736,11 @@ th {
   }
   #trendingSection {
     order: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .trending-track {
+    animation-duration: 20s;
   }
   #collection {
     order: 1;
